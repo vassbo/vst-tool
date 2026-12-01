@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+native/third_party/
+*.node
+.DS_Store
+Thumbs.db
