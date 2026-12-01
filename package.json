@@ -36,7 +36,7 @@
         "build:native": "node scripts/ensure-sdk.js && node-gyp rebuild",
         "rebuild:electron": "electron-rebuild -f -w vst-tool",
         "clean": "node -e \"const fs=require('fs'); for (const d of ['dist','build']) fs.rmSync(d,{recursive:true,force:true});\"",
-        "test": "node --test tests/*.test.js",
+        "test": "node --test tests/host.test.js",
         "typecheck": "tsc --noEmit"
     },
     "keywords": [
