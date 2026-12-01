@@ -10,8 +10,8 @@ npm install vst-tool
 
 On install, `vst-tool` automatically:
 
-1. Downloads a prebuilt `.node` binary for your OS/architecture via `prebuild-install` (built by GitHub Actions CI with the Steinberg VST3 SDK), or
-2. Falls back to compiling locally with `cmake-js` (which auto-fetches the Steinberg VST3 SDK via CMake `FetchContent`).
+1. Downloads a prebuilt `.node` binary for your OS/architecture via `prebuild-install`, or
+2. Falls back to compiling locally with `node-gyp` (automatically fetching the Steinberg VST3 SDK if not already present).
 
 ## Plain Node.js Usage (No Electron Required)
 

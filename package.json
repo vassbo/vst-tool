@@ -31,6 +31,7 @@
     ],
     "scripts": {
         "install": "node scripts/install.js",
+        "prepublishOnly": "npm run build:ts",
         "build": "npm run build:ts && npm run build:native",
         "build:ts": "tsc -p tsconfig.json && tsc -p tsconfig.worklet.json",
         "build:native": "node scripts/ensure-sdk.js && node-gyp rebuild",
@@ -51,6 +52,14 @@
         "native-addon"
     ],
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vassbo/vst-tool.git"
+    },
+    "bugs": {
+        "url": "https://github.com/vassbo/vst-tool/issues"
+    },
+    "homepage": "https://github.com/vassbo/vst-tool#readme",
     "engines": {
         "node": ">=18.0.0"
     },
