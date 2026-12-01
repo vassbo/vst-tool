@@ -1,6 +1,5 @@
 const { spawnSync } = require("child_process")
-const fs = require("fs")
-const path = require("path")
+const { ensureSdk } = require("./ensure-sdk")
 
 function run(cmd, args) {
     const res = spawnSync(cmd, args, { stdio: "inherit", shell: true })
@@ -13,15 +12,12 @@ if (run("npx", ["--no-install", "prebuild-install"])) {
 }
 
 // 2. Ensure Steinberg VST3 SDK is present before local node-gyp build
-const sdkDir = path.join(__dirname, "..", "native", "third_party", "vst3sdk")
-if (!fs.existsSync(path.join(sdkDir, "pluginterfaces"))) {
-    run("git", ["clone", "--depth", "1", "--recurse-submodules", "--shallow-submodules", "https://github.com/steinbergmedia/vst3sdk.git", sdkDir])
-}
+ensureSdk()
 
 // 3. Fall back to local node-gyp compilation (no CMake required)
 if (run("npx", ["node-gyp", "rebuild"])) {
     process.exit(0)
 }
 
-console.warn("[vst-tools] No prebuilt binary found and node-gyp rebuild failed. " + "Falling back to JS mock backend.")
+console.warn("[vst-tool] No prebuilt binary found and node-gyp rebuild failed. " + "Falling back to JS mock backend.")
 process.exit(0)

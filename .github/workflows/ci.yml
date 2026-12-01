@@ -43,5 +43,5 @@ jobs:
             - name: Upload native addon artifact
               uses: actions/upload-artifact@v4
               with:
-                  name: vst-tools-${{ matrix.os }}-node${{ matrix.node }}
+                  name: vst-tool-${{ matrix.os }}-node${{ matrix.node }}
                   path: build/Release/*.node

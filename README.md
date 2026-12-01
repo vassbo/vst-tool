@@ -1,14 +1,14 @@
-# vst-tools
+# vst-tool
 
 Native C++ **Node-API (N-API)** toolkit for **Node.js** and **Electron** to discover and inspect VST3 plugins, render offline audio previews, open native editor windows (`HWND` / `NSView`), and bridge real-time audio into **Web Audio** (`AudioContext` / `AudioWorklet`).
 
 ## Installation
 
 ```bash
-npm install vst-tools
+npm install vst-tool
 ```
 
-On install, `vst-tools` automatically:
+On install, `vst-tool` automatically:
 
 1. Downloads a prebuilt `.node` binary for your OS/architecture via `prebuild-install` (built by GitHub Actions CI with the Steinberg VST3 SDK), or
 2. Falls back to compiling locally with `cmake-js` (which auto-fetches the Steinberg VST3 SDK via CMake `FetchContent`).
@@ -18,7 +18,7 @@ On install, `vst-tools` automatically:
 Plugin discovery, parameter inspection/control, and offline `Float32Array` audio preview rendering work directly in Node.js without Electron:
 
 ```ts
-import { VstHost } from "vst-tools"
+import { VstHost } from "vst-tool"
 
 const host = new VstHost()
 const plugins = await host.scanPlugins()
@@ -44,7 +44,7 @@ Native plugin GUIs (`openEditor`) and real-time Web Audio (`AudioWorklet`) requi
 
 ```ts
 import { BrowserWindow } from "electron"
-import { VstHost, attachAudioBridgePort } from "vst-tools/main"
+import { VstHost, attachAudioBridgePort } from "vst-tool/main"
 
 const host = new VstHost()
 // Attach native plugin editor to an Electron BrowserWindow
@@ -54,7 +54,7 @@ host.openEditor(handle, mainWindow.getNativeWindowHandle())
 ### Renderer Process (Web Audio)
 
 ```ts
-import { VstWebAudioNode } from "vst-tools/renderer"
+import { VstWebAudioNode } from "vst-tool/renderer"
 
 const ctx = new AudioContext({ sampleRate: 48000 })
 const vstNode = await VstWebAudioNode.create(ctx, bridgePort, {

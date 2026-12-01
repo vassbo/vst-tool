@@ -1,5 +1,5 @@
 {
-    "name": "vst-tools-electron-example",
+    "name": "vst-tool-electron-example",
     "version": "0.1.0",
     "private": true,
     "main": "main.js",
@@ -7,6 +7,6 @@
         "start": "electron ."
     },
     "dependencies": {
-        "vst-tools": "file:../.."
+        "vst-tool": "file:../.."
     }
 }
